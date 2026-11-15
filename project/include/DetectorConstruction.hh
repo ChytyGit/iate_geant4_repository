@@ -11,6 +11,7 @@
 #include <G4SubtractionSolid.hh>
 #include <G4IntersectionSolid.hh>
 #include <G4VisAttributes.hh>
+#include <G4MaterialPropertiesTable.hh>
 #include <G4Material.hh>
 #include <G4SystemOfUnits.hh> // для работы с СИ (метр, МэВ и др.) и не только.
 

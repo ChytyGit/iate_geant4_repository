@@ -4,6 +4,7 @@
 #include <G4UIExecutive.hh>
 #include <DetectorConstruction.hh>
 #include <G4VisManager.hh>
+#include <PhysicsList.hh>
 #include <PrimaryGenerator.hh>
 #include <QBBC.hh>
 
@@ -19,7 +20,8 @@ int main(int argc, char** argv)
 	auto runManager = new G4RunManager();
 
 	runManager->SetUserInitialization(new DetectorConstruction()); // подключаем нашу геометрию
-	runManager->SetUserInitialization(new QBBC()); // создаём референсный физический лист
+	//runManager->SetUserInitialization(new QBBC()); // создаём референсный физический лист
+	runManager->SetUserInitialization(new ModularPhysics());
 	runManager->SetUserAction(new PrimaryGenerator());
 
 	auto visManager = new G4VisExecutive();

@@ -4,6 +4,11 @@
 #include <G4ParticleGun.hh>
 #include <G4Electron.hh> // частица-электрон
 #include <G4RandomTools.hh>
+#include <G4MuonMinus.hh>
+#include <G4UnitsTable.hh>
+#include <G4SystemOfUnits.hh>
+#include <G4ParticleTable.hh>
+
 
 class PrimaryGenerator : public G4VUserPrimaryGeneratorAction
 {

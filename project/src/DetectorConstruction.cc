@@ -7,6 +7,7 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 {
 	G4NistManager* nistManager = G4NistManager::Instance(); // про материпы позже
 	G4Material* worldMat = nistManager->FindOrBuildMaterial("G4_AIR");
+	G4Material* scintMat = nistManager->FindOrBuildMaterial("G4_PLASTIC_SC_VINYLTOLUENE");
 
 	G4double worldLength = 0.5 * m; // для каждой геометрии лучше отдельно указывать все размеры
 									// такой способ позволяет держать структуру и быстро изменять в случае надобности
@@ -19,9 +20,35 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 	G4VPhysicalVolume* worldPhysical = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.), "worldPhysical", worldLogical, 0, false, 0); // Создаём PhysicalVolume
 
 	G4VisAttributes* worldAtt = new G4VisAttributes();
-	//worldAtt->SetVisibility(false); // Делаем мировой куб невидимым; если нужна видимость, то меняем на true
-	//worldLogical->SetVisAttributes(worldAtt);
+	worldAtt->SetVisibility(false); // Делаем мировой куб невидимым; если нужна видимость, то меняем на true
+	worldLogical->SetVisAttributes(worldAtt);
 
+	G4double scintLength = 10 * cm;
+	G4double scintWidth = 5 * cm;
+	G4double scintHigh = 20 * cm;
+
+	G4double scX = 0 * cm;
+	G4double scY = 0 * cm;
+	G4double scZ = 50 * cm;
+
+	G4Box* scintSolid = new G4Box("scintSolid", scintLength, scintHigh, scintWidth);
+	G4LogicalVolume* scintLogical = new G4LogicalVolume(scintSolid, scintMat, "scintLogical");
+	G4VPhysicalVolume* scintPhysical = new G4PVPlacement(0, G4ThreeVector(scX, scY, scZ), "scintPhysical", scintLogical, worldPhysical, false, 0);
+
+	G4VisAttributes* scintAtt = new G4VisAttributes(true, G4Colour(255, 0 , 0, 0.8));
+	scintLogical->SetVisAttributes(scintAtt);
+
+	G4MaterialPropertiesTable* MPTscint = new G4MaterialPropertiesTable();
+	std::vector<G4double> photonEnergy = { 2.0 * eV, 2.5 * eV, 2.8 * eV, 3.2 * eV };
+	std::vector<G4double> refractiveIndex = { 1.58, 1.58, 1.58, 1.58 };
+	std::vector<G4double> spectrum = { 0.1, 0.5, 1.0, 0.2 }; //эффективонсть
+	MPTscint->AddProperty("RINDEX", photonEnergy, refractiveIndex);
+	MPTscint->AddProperty("SCINTILLATIONCOMPONENT1", photonEnergy, spectrum); //связь эффективности и энергии
+	MPTscint->AddConstProperty("SCINTILLATIONYIELD", 100. / MeV); //общий световыход
+	MPTscint->AddConstProperty("RESOLUTIONSCALE", 1.0);
+	MPTscint->AddConstProperty("SCINTILLATIONTIMECONSTANT1", 2.4 * ns); //время высвечивания
+	MPTscint->AddConstProperty("SCINTILLATIONYIELD1", 1.0); //быстрая компонента свечения
+	scintMat->SetMaterialPropertiesTable(MPTscint);
 
 	// =======Объединение объёмов=======
 	//G4Box* box = new G4Box("Box", 4 * cm, 4 * cm, 4 * cm);

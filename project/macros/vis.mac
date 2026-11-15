@@ -21,3 +21,11 @@
 
 # Добавление номера запуска
 /vis/scene/add/eventID
+
+/vis/viewer/set/viewpointVector 1 0 0
+
+#определение совего цвета для частиц
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/setRGBA mu- 0.031 0.165 0.169 1.0
+/vis/modeling/trajectories/drawByParticleID-0/set e- green
+/vis/modeling/trajectories/drawByParticleID-0/set gamma grey
