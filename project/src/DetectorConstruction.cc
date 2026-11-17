@@ -32,7 +32,7 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 	G4double scZ = 50 * cm;
 
 	G4Box* scintSolid = new G4Box("scintSolid", scintLength, scintHigh, scintWidth);
-	G4LogicalVolume* scintLogical = new G4LogicalVolume(scintSolid, scintMat, "scintLogical");
+	scintLogical = new G4LogicalVolume(scintSolid, scintMat, "scintLogical");
 	G4VPhysicalVolume* scintPhysical = new G4PVPlacement(0, G4ThreeVector(scX, scY, scZ), "scintPhysical", scintLogical, worldPhysical, false, 0);
 
 	G4VisAttributes* scintAtt = new G4VisAttributes(true, G4Colour(255, 0 , 0, 0.8));
@@ -89,4 +89,11 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 	// =================================
 
 	return worldPhysical;
+}
+
+void DetectorConstruction::ConstructSDandField()
+{
+	auto scintSD = new SensitiveDetector("scintDetector");
+	G4SDManager::GetSDMpointer()->AddNewDetector(scintSD);
+	SetSensitiveDetector(scintLogical, scintSD);
 }
