@@ -7,6 +7,7 @@
 #include <PhysicsList.hh>
 #include <PrimaryGenerator.hh>
 #include <QBBC.hh>
+#include <ActionInitialization.hh>
 
 
 int main(int argc, char** argv)
@@ -22,7 +23,8 @@ int main(int argc, char** argv)
 	runManager->SetUserInitialization(new DetectorConstruction()); // подключаем нашу геометрию
 	//runManager->SetUserInitialization(new QBBC()); // создаём референсный физический лист
 	runManager->SetUserInitialization(new ModularPhysics());
-	runManager->SetUserAction(new PrimaryGenerator());
+	runManager->SetUserInitialization(new ActionInitialization); // одновременно подключаем все action классы
+	//runManager->SetUserAction(new PrimaryGenerator()); // указывается отдельно, если нет ActionInitialization
 
 	auto visManager = new G4VisExecutive();
 	visManager->Initialize();

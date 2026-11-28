@@ -8,8 +8,9 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 	G4NistManager* nistManager = G4NistManager::Instance(); // про материпы позже
 	G4Material* worldMat = nistManager->FindOrBuildMaterial("G4_AIR");
 	G4Material* scintMat = nistManager->FindOrBuildMaterial("G4_PLASTIC_SC_VINYLTOLUENE");
+	G4Material* leadMat = nistManager->FindOrBuildMaterial("G4_Pb");
 
-	G4double worldLength = 0.5 * m; // для каждой геометрии лучше отдельно указывать все размеры
+	G4double worldLength = 1. * m; // для каждой геометрии лучше отдельно указывать все размеры
 									// такой способ позволяет держать структуру и быстро изменять в случае надобности
 	G4double worldWidth = worldLength;
 	G4double worldHigh = worldLength;
@@ -22,6 +23,13 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 	G4VisAttributes* worldAtt = new G4VisAttributes();
 	worldAtt->SetVisibility(false); // Делаем мировой куб невидимым; если нужна видимость, то меняем на true
 	worldLogical->SetVisAttributes(worldAtt);
+
+	G4Box* leadSolid = new G4Box("leadSolid", 10. * cm, 20. * cm, 1. * cm);
+	G4LogicalVolume* leadLogical = new G4LogicalVolume(leadSolid, leadMat, "leadLogical");
+	new G4PVPlacement(0, G4ThreeVector(0., 0., 35. * cm), "leadPhysical", leadLogical, worldPhysical, false, 0);
+
+	G4VisAttributes* leadAtt = new G4VisAttributes(true, G4Colour(0.5, 0.5, 0.6, 0.7));
+	leadLogical->SetVisAttributes(leadAtt);
 
 	G4double scintLength = 10 * cm;
 	G4double scintWidth = 5 * cm;
@@ -93,7 +101,7 @@ G4VPhysicalVolume*  DetectorConstruction::Construct()
 
 void DetectorConstruction::ConstructSDandField()
 {
-	auto scintSD = new SensitiveDetector("scintDetector");
-	G4SDManager::GetSDMpointer()->AddNewDetector(scintSD);
-	SetSensitiveDetector(scintLogical, scintSD);
+	//auto scintSD = new SensitiveDetector("scintDetector"); // реализация чувствительного детектора
+	//G4SDManager::GetSDMpointer()->AddNewDetector(scintSD);
+	//SetSensitiveDetector(scintLogical, scintSD);
 }

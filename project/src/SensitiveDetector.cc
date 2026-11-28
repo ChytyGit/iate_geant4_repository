@@ -4,7 +4,7 @@ SensitiveDetector::SensitiveDetector(const G4String& name)
 	: G4VSensitiveDetector(name),
 	fTotalEnergyDeposit(0.),
 	fOpticalPhotonCount(0.),
-	fPrimaryParticleName("none")
+	fPrimaryParticleName("none") //для улучшения кода можно в конструкторе сразу задать нулевые параметры
 {}
 
 SensitiveDetector::~SensitiveDetector() {}
