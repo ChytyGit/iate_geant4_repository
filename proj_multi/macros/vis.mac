@@ -1,0 +1,31 @@
+# Инициализация ядра
+/run/initialize 
+
+# Выбор движка
+/vis/open OGL 600x600
+
+# Отрисовка геометрии
+/vis/drawVolume
+
+# Автообновление при изменениях
+/vis/viewer/set/autoRefresh true
+
+# Накопление треков (без этого каждый след. удаляет пред.)
+/vis/scene/endOfEventAction accumulate
+
+# Добавление плавных треков (есть и другие виды)
+/vis/scene/add/trajectories smooth
+
+# Добавление координат
+/vis/scene/add/axes
+
+# Добавление номера запуска
+/vis/scene/add/eventID
+
+/vis/viewer/set/viewpointVector 1 0 0
+
+#определение своего цвета для частиц
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/setRGBA mu- 0.031 0.165 0.169 1.0
+/vis/modeling/trajectories/drawByParticleID-0/set e- green
+/vis/modeling/trajectories/drawByParticleID-0/set gamma grey
